@@ -206,7 +206,7 @@ export function ReadingModeHeader() {
       {/* Back — always goes to home (consistent when opening case study via direct URL) */}
       <Link
         href="/"
-        className="flex min-h-[44px] min-w-[44px] shrink-0 cursor-none items-center justify-center gap-1 px-3 py-2 text-[13px] text-[#6B6B6B] transition-colors hover:text-sky md:min-h-0 md:min-w-0 md:justify-start"
+        className="flex min-h-[44px] min-w-[44px] shrink-0 cursor-none items-center justify-center gap-1 px-3 py-2 text-[13px] text-[#6B6B6B] transition-colors hover:text-[#569AEB] md:min-h-0 md:min-w-0 md:justify-start"
         style={{
           fontFamily: "var(--font-plex-mono), monospace",
           border: `1px solid ${MONO.borderColor}`,
@@ -299,7 +299,7 @@ export function ReadingModeHeader() {
                 key={ch.targetId}
                 type="button"
                 onClick={() => handleChapterSelect(idx)}
-                className={`shrink-0 cursor-none whitespace-nowrap rounded px-2 py-1 text-[13px] transition-colors duration-[120ms] hover:text-sky ${
+                className={`shrink-0 cursor-none whitespace-nowrap rounded px-2 py-1 text-[13px] transition-colors duration-[120ms] hover:text-[#569AEB] ${
                   isActive ? "text-[#111111]" : "text-[#6B6B6B]"
                 }`}
               >

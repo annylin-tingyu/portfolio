@@ -9,7 +9,7 @@ The code still type-checks, but the pages are not reachable in a browser as they
 | v1 | City hero: pale sky gradient, die-cut Golden Gate Bridge sticker, drifting fog, typewriter headline, floating pill nav. Live until December 2026. | `hero-v1-city/CityHeroV1.tsx` |
 | v2 | Waving Memoji with floating tag stickers on white (plus a paused glass-screens swipe experiment, made with Gemini and Google Flow). | `hero-v2-memoji/` |
 | v3 | Paper collage on dotted paper: cut-out photo of Anny with tag labels around her. | `hero-v3-collage/page.tsx` |
-| v4 | Current home page: the same cut-out on a blue sky with the Golden Gate Bridge, fog and a grass hill. | `app/(home)/page.tsx` and `components/hero/` |
+| v4 | Current home page: the same cut-out on a blue sky with the Golden Gate Bridge, fog and a grass hill. | `app/(home)/page.tsx` and `components/hero/` (uses the floating pill nav, like About) |
 
 Screenshots of each version (desktop and phone, taken 23 Dec 2026) are in `screenshots/`.
 v1's screenshot was taken from the live page before the swap. There are no screenshots of the paused screens experiment.

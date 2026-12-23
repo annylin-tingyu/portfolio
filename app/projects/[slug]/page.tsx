@@ -50,7 +50,7 @@ export default async function ProjectPage({ params }: Props) {
     <div className="mx-auto max-w-4xl px-6 py-16">
       <Link
         href="/"
-        className="link-underline link-underline--lift mb-12 inline-block text-sm font-medium text-muted hover:text-accent-hover-text"
+        className="link-underline link-underline--lift mb-12 inline-block text-sm font-medium text-muted hover:text-[#569AEB] [--accent:#569AEB]"
       >
         ← Back to work
       </Link>

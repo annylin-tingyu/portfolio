@@ -167,6 +167,16 @@ header.cursor-none button {
   cursor: none !important;
 }
 
+/* Safety net: the many cursor-none elements only really hide the pointer once the custom ring is
+   following the mouse (CustomCursor adds html.custom-cursor-on on the first mouse move). Before that,
+   and on devices or embedded browsers where it never starts, the normal pointer shows. */
+html:not(.custom-cursor-on) .cursor-none,
+html:not(.custom-cursor-on) .bento-link,
+html:not(.custom-cursor-on) header.cursor-none a,
+html:not(.custom-cursor-on) header.cursor-none button {
+  cursor: revert !important;
+}
+
 /* Hero headline — minimal entrance (Rams-consistent) */
 .hero-headline {
   animation: hero-entrance 200ms ease-out forwards;

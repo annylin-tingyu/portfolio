@@ -12,7 +12,7 @@ export function Footer() {
           <div className="flex gap-6">
             <Link
               href="/about"
-              className="text-[13px] text-[#6B7280] transition-colors hover:text-sky"
+              className="text-[13px] text-[#6B7280] transition-colors hover:text-[#569AEB]"
             >
               About
             </Link>
@@ -20,7 +20,7 @@ export function Footer() {
               href={RESUME_PDF_HREF}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[13px] text-[#6B7280] transition-colors hover:text-sky"
+              className="text-[13px] text-[#6B7280] transition-colors hover:text-[#569AEB]"
             >
               Resume
             </Link>
@@ -28,7 +28,7 @@ export function Footer() {
               href="https://www.linkedin.com/in/atylin/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[13px] text-[#6B7280] transition-colors hover:text-sky"
+              className="text-[13px] text-[#6B7280] transition-colors hover:text-[#569AEB]"
             >
               LinkedIn
             </Link>

@@ -11,14 +11,22 @@ export function CustomCursor() {
     const hasHover = window.matchMedia("(hover: hover)").matches;
     if (!hasHover) return;
 
+    const root = document.documentElement;
+    // The native pointer is hidden only once the ring is actually following the mouse
+    // (the "custom-cursor-on" class, see globals.css). Until then, or if mouse events
+    // never arrive (some embedded browsers), the normal pointer stays visible.
     const onMove = (e: MouseEvent) => {
       setPos({ x: e.clientX, y: e.clientY });
+      if (!root.classList.contains("custom-cursor-on")) {
+        root.classList.add("custom-cursor-on");
+        document.body.style.cursor = "none";
+      }
     };
 
-    document.body.style.cursor = "none";
     window.addEventListener("mousemove", onMove);
 
     return () => {
+      root.classList.remove("custom-cursor-on");
       document.body.style.cursor = "";
       window.removeEventListener("mousemove", onMove);
     };

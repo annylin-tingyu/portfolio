@@ -6,7 +6,6 @@ import { BuiltWithBadge } from "@/components/city/BuiltWithBadge";
 import { TypewriterHeadline } from "@/components/city/TypewriterHeadline";
 import { CASE_STUDIES, type CaseStudy } from "@/lib/case-studies";
 import { HighFog } from "@/components/hero/HighFog";
-import { HeroNav } from "@/components/hero/HeroNav";
 import { CollageScale } from "@/components/hero/CollageScale";
 import { CollageStage } from "@/components/hero/CollageStage";
 import { ExplodeOnScroll } from "@/components/hero/ExplodeOnScroll";
@@ -28,8 +27,7 @@ const TORN = (() => {
 
 export default function CityPage() {
   return (
-    <div style={{ marginTop: -57, fontFamily: "var(--font-manrope), ui-sans-serif, system-ui, sans-serif" }}>
-      <HeroNav />
+    <div style={{ fontFamily: "var(--font-manrope), ui-sans-serif, system-ui, sans-serif" }}>
       {/* Hero: dotted paper, headline on top, the collage stage below. It scrolls away normally (no pin, no slide-over). */}
       <div className="relative">
       {/* The paper's soft shadow sits on a thin static strip behind the torn edge (a filter on the whole hero re-rendered every frame and made the page laggy). The section itself is clipped to the torn edge. */}
@@ -43,8 +41,8 @@ export default function CityPage() {
           backgroundColor: "#8fb2de",
           backgroundImage: "linear-gradient(180deg, #7fa6d8 0%, #93b6e0 45%, #adc9ea 100%)",
           clipPath: TORN,
-          minHeight: "calc(100vh - 10px)", // the hero starts under the 57px header
-          paddingTop: "calc(3rem + 57px)",
+          minHeight: "calc(100vh - 10px)", // the floating pill nav overlays the top of the hero
+          paddingTop: "calc(3rem + 57px)", // clears the pill nav (it ends about 68px from the top)
           paddingBottom: 18,
         }}
       >
@@ -142,7 +140,7 @@ function MenuRow({ cs, flip }: { cs: CaseStudy; flip?: boolean }) {
 
       <div className="flex flex-1 flex-col justify-center p-6 sm:p-8">
         <div className="flex items-baseline gap-4">
-          <h3 className="text-2xl font-semibold leading-tight transition-colors group-hover:text-sky sm:text-3xl" style={{ fontFamily: "var(--font-sora), ui-sans-serif, system-ui, sans-serif" }}>
+          <h3 className="text-2xl font-semibold leading-tight transition-colors group-hover:text-[#569AEB] sm:text-3xl" style={{ fontFamily: "var(--font-sora), ui-sans-serif, system-ui, sans-serif" }}>
             {cs.title}
           </h3>
           <span
