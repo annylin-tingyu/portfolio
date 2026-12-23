@@ -2,14 +2,14 @@
 
 import { useEffect, useState } from "react";
 
-export function TypewriterHeadline() {
+export function TypewriterHeadline({ nameClassName = "text-[#569AEB]" }: { nameClassName?: string } = {}) {
   const lines = [
     {
       segments: [
         { text: "Hi, I" },
         { text: "\u2019m" },
         { text: " " },
-        { text: "Anny", className: "text-[#569AEB]" },
+        { text: "Anny", className: nameClassName },
         { text: "." },
       ] as { text: string; className?: string }[],
       break: true,

@@ -3,83 +3,90 @@ import { AutoTableStateThumb } from "@/components/city/AutoTableStateThumb";
 import { OwtingEventThumb } from "@/components/city/OwtingEventThumb";
 import { CrmMarketplaceThumb } from "@/components/city/CrmMarketplaceThumb";
 import { BuiltWithBadge } from "@/components/city/BuiltWithBadge";
-import { CityFog } from "@/components/city/CityFog";
 import { TypewriterHeadline } from "@/components/city/TypewriterHeadline";
 import { CASE_STUDIES, type CaseStudy } from "@/lib/case-studies";
+import { HighFog } from "@/components/hero/HighFog";
+import { HeroNav } from "@/components/hero/HeroNav";
+import { CollageScale } from "@/components/hero/CollageScale";
+import { CollageStage } from "@/components/hero/CollageStage";
+import { ExplodeOnScroll } from "@/components/hero/ExplodeOnScroll";
 
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+// Home page. Hero version 4: Anny in a paper-collage sticker style on a blue sky, with the Golden Gate Bridge, fog and a grass hill.
+// Earlier hero versions are kept in app/_archive (see its README).
+
+// Ragged "torn paper" bottom edge for the hero (percent along the width, px up from the bottom).
+
+const TORN = (() => {
+  const pts: string[] = [];
+  for (let i = 0; i <= 48; i++) {
+    const x = 100 - (i * 100) / 48;
+    const y = 3 + Math.round(11 * Math.abs(Math.sin(i * 2.37 + 1.1)) + 3 * Math.abs(Math.sin(i * 0.9)));
+    pts.push(`${x.toFixed(2)}% calc(100% - ${y}px)`);
+  }
+  return `polygon(0 0, 100% 0, ${pts.join(", ")})`;
+})();
 
 export default function CityPage() {
   return (
-    <div style={{ fontFamily: "var(--font-manrope), ui-sans-serif, system-ui, sans-serif" }}>
+    <div style={{ marginTop: -57, fontFamily: "var(--font-manrope), ui-sans-serif, system-ui, sans-serif" }}>
+      <HeroNav />
+      {/* Hero: dotted paper, headline on top, the collage stage below. It scrolls away normally (no pin, no slide-over). */}
+      <div className="relative">
+      {/* The paper's soft shadow sits on a thin static strip behind the torn edge (a filter on the whole hero re-rendered every frame and made the page laggy). The section itself is clipped to the torn edge. */}
+      <div className="relative z-10">
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0" style={{ height: 28, filter: "drop-shadow(0 3px 2px rgba(17,17,17,0.14))" }}>
+        <div className="absolute inset-0" style={{ clipPath: TORN, backgroundColor: "#adc9ea" }} />
+      </div>
       <section
-        className="relative min-h-screen overflow-hidden text-charcoal"
+        className="relative flex flex-col items-center overflow-hidden px-6 text-center text-charcoal"
         style={{
-          backgroundColor: "#f8f9fa",
-          backgroundImage:
-            "linear-gradient(180deg, #a9ccec 0%, #c9def1 26%, #e8f0f7 52%, #f8f9fa 76%)",
-          backgroundSize: "100% 100%",
-          backgroundRepeat: "no-repeat",
+          backgroundColor: "#8fb2de",
+          backgroundImage: "linear-gradient(180deg, #7fa6d8 0%, #93b6e0 45%, #adc9ea 100%)",
+          clipPath: TORN,
+          minHeight: "calc(100vh - 10px)", // the hero starts under the 57px header
+          paddingTop: "calc(3rem + 57px)",
+          paddingBottom: 18,
         }}
       >
-        {/* Ambient fog drifting left → right */}
-        <CityFog />
-
-        {/* Golden Gate Bridge — bottom center, die-cut sticker style */}
+        {/* Back layer: drifting fog. The bridge and the grass hill are drawn inside the stage so they stay lined up with her */}
+        <HighFog />
+        {/* Film grain over the sky, like the reference */}
         <div
-          className="pointer-events-none absolute bottom-[-130px] left-1/2 w-[92%] max-w-[1100px] -translate-x-1/2 translate-y-[10%] opacity-90 max-md:bottom-[-40px] max-md:translate-y-0"
+          aria-hidden
+          className="pointer-events-none absolute inset-0"
           style={{
-            filter:
-              "drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(1.5px 1.5px 0 #fff) drop-shadow(-1.5px 1.5px 0 #fff) drop-shadow(1.5px -1.5px 0 #fff) drop-shadow(-1.5px -1.5px 0 #fff) drop-shadow(0 6px 10px rgba(73,80,87,0.18))",
+            backgroundImage:
+              "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>\")",
+            mixBlendMode: "overlay",
+            opacity: 0.65,
           }}
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={`${basePath}/golden-gate-bridge.webp`}
-            alt="Golden Gate Bridge illustration"
-            className="h-auto w-full"
-          />
-        </div>
+        />
 
-        {/* Centered headline */}
-        <div className="relative z-10 mx-auto flex min-h-screen max-w-4xl flex-col items-center justify-center px-6 text-center">
-          <div className="-mt-[160px]">
-            <span
-              className="mb-6 inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm font-medium tracking-wide text-charcoal/60"
-              style={{
-                borderColor: "rgba(117,115,114,0.15)",
-                backgroundColor: "rgba(255,255,255,0.55)",
-                backdropFilter: "blur(14px)",
-                WebkitBackdropFilter: "blur(14px)",
-              }}
-            >
-              <span className="size-1.5 rounded-full bg-sky" />
-              Based in San Francisco
-            </span>
-
-            <h1 className="min-h-[2.4em] text-[2.7rem] font-extrabold leading-[1.2] tracking-[-1px] text-balance sm:text-[3.375rem] md:text-[4.05rem]" style={{ fontFamily: "var(--font-sora), ui-sans-serif, system-ui, sans-serif" }}>
-              <TypewriterHeadline />
-            </h1>
-
-            <p className="mx-auto mt-[22px] max-w-[46ch] text-lg leading-relaxed text-charcoal/75 sm:text-xl">
-              I&apos;m a systems thinker who designs for two sides at once, giving the
-              business the reliability it runs on and the customer the simplicity they
-              expect.
-            </p>
-          </div>
-
-          {/* Scroll cue */}
-          <a
-            href="#work"
-            className="absolute bottom-[20px] left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-2 font-mono text-[10px] uppercase tracking-[0.3em] text-charcoal/50 transition-colors hover:text-sky"
+        <div className="relative z-10 flex w-full flex-1 flex-col items-center">
+          <h1
+            className="min-h-[2.4em] max-w-4xl text-[2.4rem] text-[#1d2a44] font-semibold leading-[1.2] tracking-[-1px] text-balance sm:text-[3rem] md:text-[3.4rem]"
+            style={{ fontFamily: "var(--font-sora), ui-sans-serif, system-ui, sans-serif" }}
           >
-            <span>Selected work</span>
-            <span aria-hidden className="animate-bounce">↓</span>
-          </a>
+            <TypewriterHeadline nameClassName="text-[#569AEB]" />
+          </h1>
+
+          <p className="mx-auto mt-4 max-w-[46ch] text-base font-medium leading-relaxed text-[#1d2a44]/90 sm:text-lg">
+            I&apos;m a systems thinker who designs for two sides at once, giving the business the
+            reliability it runs on and the customer the simplicity they expect.
+          </p>
+
+          <div className="flex flex-1 flex-col items-center justify-end pb-9 pt-6">
+            <CollageScale w={640} h={480} reserve={10}>
+              <ExplodeOnScroll w={640} h={480}>
+                <CollageStage showWindow={false} sticker scene props={false} />
+              </ExplodeOnScroll>
+            </CollageScale>
+          </div>
         </div>
       </section>
-
-      <section id="work" className="border-t border-charcoal/10 bg-snow px-6 py-24 sm:px-10 sm:py-32">
+      </div>
+      {/* Work follows the hero in normal flow; its top 18px sits under the torn edge. */}
+      <section id="work" className="relative -mt-[18px] bg-snow px-6 pb-24 pt-[calc(6rem+18px)] sm:px-10 sm:pb-32 sm:pt-[calc(8rem+18px)]">
         <div className="mx-auto max-w-6xl">
           <h2 className="mb-16 text-center text-5xl font-bold sm:text-6xl" style={{ fontFamily: "var(--font-sora), ui-sans-serif, system-ui, sans-serif" }}>
             Work
@@ -92,6 +99,7 @@ export default function CityPage() {
           </div>
         </div>
       </section>
+      </div>
 
       <BuiltWithBadge />
     </div>
@@ -116,7 +124,6 @@ function MenuRow({ cs, flip }: { cs: CaseStudy; flip?: boolean }) {
         flip ? "md:flex-row-reverse" : "md:flex-row"
       }`}
     >
-      {/* Media — states float above a soft gradient panel */}
       <div
         className="flex min-h-[288px] items-center justify-center overflow-hidden p-6 md:w-[420px] md:shrink-0"
         style={{
@@ -133,7 +140,6 @@ function MenuRow({ cs, flip }: { cs: CaseStudy; flip?: boolean }) {
         )}
       </div>
 
-      {/* Text */}
       <div className="flex flex-1 flex-col justify-center p-6 sm:p-8">
         <div className="flex items-baseline gap-4">
           <h3 className="text-2xl font-semibold leading-tight transition-colors group-hover:text-sky sm:text-3xl" style={{ fontFamily: "var(--font-sora), ui-sans-serif, system-ui, sans-serif" }}>
