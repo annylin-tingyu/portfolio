@@ -334,7 +334,7 @@ export function CollageStage({ showWindow = true, sticker = false, fog = false, 
         {/* sticker=true gives the whole figure (body + head together) the same white die-cut outline as the bridge */}
         <div className="absolute inset-0" style={{ transform: `scale(${FIGURE_SCALE})`, transformOrigin: "320px 440px", ...(sticker ? { filter: STICKER_FILTER } : {}) }}>
         <img
-          src={`${basePath}/hero/body.png`}
+          src={`${basePath}/hero/body.webp`}
           alt="Anny"
           draggable={false}
           className="absolute select-none"
@@ -343,7 +343,7 @@ export function CollageStage({ showWindow = true, sticker = false, fog = false, 
 
         {/* head: separate cut-out, the only layer that moves; it wobbles around the neck. Hair tips overlap the laptop. */}
         <img
-          src={`${basePath}/hero/head.png`}
+          src={`${basePath}/hero/head.webp`}
           alt=""
           aria-hidden
           draggable={false}
