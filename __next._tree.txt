@@ -9,6 +9,6 @@
 :HL["/portfolio/_next/static/media/e2334d715941921e-s.p.d82a9aff.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/portfolio/cloud.avif","image"]
 :HL["/portfolio/golden-gate-bridge.webp","image"]
-:HL["/portfolio/hero/body.png","image"]
-:HL["/portfolio/hero/head.png","image"]
-0:{"buildId":"T_zitxaUw_B6kOp0FLRot","tree":{"name":"","paramType":null,"paramKey":"","hasRuntimePrefetch":false,"slots":{"children":{"name":"(home)","paramType":null,"paramKey":"(home)","hasRuntimePrefetch":false,"slots":{"children":{"name":"__PAGE__","paramType":null,"paramKey":"__PAGE__","hasRuntimePrefetch":false,"slots":null,"isRootLayout":false}},"isRootLayout":false}},"isRootLayout":true},"staleTime":300}
+:HL["/portfolio/hero/body.webp","image"]
+:HL["/portfolio/hero/head.webp","image"]
+0:{"buildId":"S2RFKN0B6TnQFc0uc1gUT","tree":{"name":"","paramType":null,"paramKey":"","hasRuntimePrefetch":false,"slots":{"children":{"name":"(home)","paramType":null,"paramKey":"(home)","hasRuntimePrefetch":false,"slots":{"children":{"name":"__PAGE__","paramType":null,"paramKey":"__PAGE__","hasRuntimePrefetch":false,"slots":null,"isRootLayout":false}},"isRootLayout":false}},"isRootLayout":true},"staleTime":300}
