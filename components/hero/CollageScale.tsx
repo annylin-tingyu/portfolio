@@ -34,7 +34,7 @@ export function CollageScale({ children, w = 640, h = 480, reserve = 67 }: { chi
 
   return (
     <div ref={ref} style={{ width: w * s, height: h * s, opacity: ready ? 1 : 0 }}>
-      <div style={{ width: w, height: h, transform: `scale(${s})`, transformOrigin: "0 0" }}>{children}</div>
+      <div style={{ width: w, height: h, transform: `scale(${s})`, transformOrigin: "0 0", ["--s" as string]: s }}>{children}</div>
     </div>
   );
 }

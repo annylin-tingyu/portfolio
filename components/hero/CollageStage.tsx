@@ -33,13 +33,16 @@ const PILL: Record<string, { x: number; y: number; r: number; up?: boolean; alig
 const PILL_SCENE: typeof PILL = {
   ...PILL,
   "3+ years": { x: 34, y: 46, r: 4, align: "l" },
-  "Restaurant tech": { x: 172, y: 8, r: -4, align: "l" },
-  Rewards: { x: 364, y: -4, r: 3, align: "l" },
-  "B2B SaaS": { x: 494, y: 24, r: -3, align: "r" },
+  "Restaurant tech": { x: 158, y: 8, r: -4, align: "l" },
+  Rewards: { x: 376, y: -4, r: 3, align: "l" },
+  "B2B SaaS": { x: 508, y: 24, r: -3, align: "r" },
   CRM: { x: 548, y: 392, r: -5, up: true, align: "r" },
-  Scheduling: { x: -10, y: 400, r: -4, up: true, align: "l" },
+  Scheduling: { x: -10, y: 392, r: -4, up: true, align: "l" },
   Payments: { x: 50, y: 446, r: -4, up: true, align: "l" },
 };
+
+// Whole figure (body + head) scale, anchored at her feet so she stays seated on the hill.
+const FIGURE_SCALE = 0.92;
 
 const FIRST_DELAY_MS = 250;
 const STAGGER_MS = 110;
@@ -144,8 +147,10 @@ export function CollageStage({ showWindow = true, sticker = false, fog = false, 
         .sticker.has-tip .pill { transition: scale 200ms cubic-bezier(0.3, 1.5, 0.5, 1); }
         .sticker.has-tip:focus-visible .pill, .sticker.has-tip:has(:focus-visible) .pill, .sticker.has-tip[data-open] .pill { scale: 1.08; }
         @media (hover: hover) { .sticker.has-tip:hover .pill { scale: 1.08; } }
+        /* --k grows the card when the stage is scaled down (small laptops) so its text stays about 12px on screen. */
         .tip {
-          position: absolute; width: 236px;
+          --k: max(1, calc(0.85 / var(--s, 1)));
+          position: absolute; width: calc(236px * var(--k));
           opacity: 0; visibility: hidden; pointer-events: none;
           transform: translateY(var(--ty, -6px)) rotate(calc(var(--r) * -1));
           transition: opacity 180ms ease, transform 200ms cubic-bezier(0.3, 1.3, 0.5, 1), visibility 180ms;
@@ -327,7 +332,7 @@ export function CollageStage({ showWindow = true, sticker = false, fog = false, 
         {/* Head canvas is 1182 wide shown at 250px (scale 0.2115); body canvas is 960 wide shown at 357px (scale 0.372). */}
         {/* The neck anchor (head 590,905 / body 493,452) sits at stage (320, 241) so the head meets the collar. */}
         {/* sticker=true gives the whole figure (body + head together) the same white die-cut outline as the bridge */}
-        <div className="absolute inset-0" style={sticker ? { filter: STICKER_FILTER } : undefined}>
+        <div className="absolute inset-0" style={{ transform: `scale(${FIGURE_SCALE})`, transformOrigin: "320px 440px", ...(sticker ? { filter: STICKER_FILTER } : {}) }}>
         <img
           src={`${basePath}/hero/body.png`}
           alt="Anny"
@@ -397,8 +402,10 @@ export function CollageStage({ showWindow = true, sticker = false, fog = false, 
               >
                 <div className="fly" style={flyVars(p.x + 48, p.y + 14, 0.8 + ((i * 37) % 6) / 10, i % 2 ? 1 : -1)}>
                 <span
-                  className="pill jit relative block whitespace-nowrap rounded-full px-3.5 py-[7px] text-[15px] font-extrabold leading-none tracking-tight text-[#111]"
+                  className="pill jit relative block whitespace-nowrap rounded-full px-[0.93em] py-[0.47em] font-extrabold leading-none tracking-tight text-[#111]"
                   style={{
+                    // Design size is 15px, but never let the label render below ~11.5px on screen (small laptops scale the stage down).
+                    fontSize: "max(15px, calc(11.5px / var(--s, 1)))",
                     background: "#fff",
                     border: "2.5px solid #111",
                     boxShadow: "2px 3px 0 #111",
@@ -407,7 +414,7 @@ export function CollageStage({ showWindow = true, sticker = false, fog = false, 
                     ["--plus-delay" as string]: `${FIRST_DELAY_MS + i * STAGGER_MS + 2700}ms`,
                   }}
                 >
-                  <span aria-hidden className="mr-1.5 inline-block size-[9px] rounded-full align-[1px]" style={{ background: s.bg, border: "1.5px solid #111" }} />
+                  <span aria-hidden className="mr-[0.4em] inline-block size-[0.6em] rounded-full align-[0.07em]" style={{ background: s.bg, border: "1.5px solid #111" }} />
                   {s.kind === "count" ? (
                     <>
                       <span className="sr-only">{s.label}</span>
@@ -426,7 +433,7 @@ export function CollageStage({ showWindow = true, sticker = false, fog = false, 
                   <div className={`tip ${p.up ? "above" : "below"} ${p.align === "l" ? "al" : "ar"}`}>
                     <div
                       className="rounded-2xl bg-white p-3.5 text-left"
-                      style={{ border: "1px solid rgba(17,17,17,0.08)", boxShadow: "0 2px 0 rgba(17,17,17,0.03), 0 16px 34px rgba(17,17,17,0.16)" }}
+                      style={{ zoom: "var(--k)", border: "1px solid rgba(17,17,17,0.08)", boxShadow: "0 2px 0 rgba(17,17,17,0.03), 0 16px 34px rgba(17,17,17,0.16)" }}
                     >
                       <p className="flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.12em] text-charcoal/55">
                         <span aria-hidden className="size-2 rounded-full" style={{ backgroundColor: s.bg }} />
