@@ -3,6 +3,7 @@
 //   Restaurant tech: resume, Eatsy (booking rate 13% to 40%; no-shows 2-3% across ~8,000 reservations a month, the whole system, not one feature)
 //   Rewards: resume, WishMobile CRM (3,000+ beauty professionals)
 //   CRM: resume, WishMobile marketplace (revenue +27%, return visits +17%)
+//   Startup experience: resume, Oh!Bot acquired by WishMobile (1,000+ stores and 100+ consumer brands are where the platform grew to)
 //   Agentic design: AI event creation case study (30% fewer steps, 2x faster to the first suggestion)
 
 export type Tip = { project: string; slug?: string; text: string };
@@ -45,6 +46,15 @@ export const HERO_TAGS: HeroTag[] = [
     bg: "#8BE0E8",
     tip: { ...CRM, text: "Bundles, vouchers, account credit and earned points: one system running a skincare studio, a dry cleaner, a soft-serve shop and a gas station." },
     stats: [{ from: 1, to: 3, suffix: ",000+", label: "beauty professionals served by the CRM" }],
+  },
+  {
+    label: "Startup experience",
+    bg: "#FFD84D",
+    tip: { project: "Oh!Bot to WishMobile", text: "I designed a CRM for beauty businesses at Oh!Bot. Its traction led WishMobile to acquire us." },
+    stats: [
+      { from: 1, to: 1, suffix: ",000+", label: "stores it later reached" },
+      { to: 100, suffix: "+", label: "consumer brands" },
+    ],
   },
   {
     label: "B2B SaaS",

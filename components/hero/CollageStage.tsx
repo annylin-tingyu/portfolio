@@ -37,8 +37,25 @@ const PILL_SCENE: typeof PILL = {
   Rewards: { x: 376, y: -4, r: 3, align: "l" },
   "B2B SaaS": { x: 508, y: 24, r: -3, align: "r" },
   CRM: { x: 548, y: 392, r: -5, up: true, align: "r" },
+  "Startup experience": { x: 406, y: 108, r: 4, align: "r" },
   Scheduling: { x: -10, y: 392, r: -4, up: true, align: "l" },
   Payments: { x: 50, y: 446, r: -4, up: true, align: "l" },
+};
+
+// Phones only (below 640px): the labels are relatively larger there, so they form a mirrored ring around her instead,
+// three across the top and three rows down each side, the lower ones overlapping the bridge a little.
+// `x` is the pill's left edge, or its right edge with from "right", or its middle with from "center".
+// Phones show about 45 units past each side of the stage.
+const PILL_PHONE: Record<string, { x: number; y: number; from?: "right" | "center" }> = {
+  "Restaurant tech": { x: -4, y: 18 },
+  Rewards: { x: 320, y: -6, from: "center" },
+  "B2B SaaS": { x: 644, y: 18, from: "right" },
+  "3+ years": { x: -30, y: 136 },
+  "Startup experience": { x: 670, y: 136, from: "right" },
+  Scheduling: { x: -30, y: 270 },
+  CRM: { x: 670, y: 270, from: "right" },
+  Payments: { x: -12, y: 396 },
+  "Agentic design": { x: 652, y: 396, from: "right" },
 };
 
 // Whole figure (body + head) scale, anchored at her feet so she stays seated on the hill.
@@ -148,6 +165,10 @@ export function CollageStage({ showWindow = true, sticker = false, fog = false, 
         .sticker.has-tip:focus-visible .pill, .sticker.has-tip:has(:focus-visible) .pill, .sticker.has-tip[data-open] .pill { scale: 1.08; }
         @media (hover: hover) { .sticker.has-tip:hover .pill { scale: 1.08; } }
         /* --k grows the card when the stage is scaled down (small laptops) so its text stays about 12px on screen. */
+        .pinned { left: var(--x); top: var(--y); }
+        @media (max-width: 639px) {
+          .pinned { left: var(--phone-left, var(--x)); right: var(--phone-right, auto); top: var(--phone-top, var(--y)); translate: var(--phone-shift, none); }
+        }
         .tip {
           --k: max(1, calc(0.85 / var(--s, 1)));
           position: absolute; width: calc(236px * var(--k));
@@ -388,13 +409,22 @@ export function CollageStage({ showWindow = true, sticker = false, fog = false, 
           {TAGS.map((s, i) => {
             const p = (scene ? PILL_SCENE : PILL)[s.label];
             if (!p) return null;
+            const phone = scene ? PILL_PHONE[s.label] : undefined;
             return (
               <li
                 key={s.label}
                 tabIndex={s.tip ? 0 : undefined}
-                className={`sticker absolute w-max${s.tip ? " has-tip" : ""}`}
+                className={`sticker pinned absolute w-max${s.tip ? " has-tip" : ""}`}
                 style={{
-                  left: p.x, top: p.y,
+                  // Positions go through variables so the phone ones can take over in CSS (.pinned).
+                  ["--x" as string]: `${p.x}px`,
+                  ["--y" as string]: `${p.y}px`,
+                  ...(phone && {
+                    ["--phone-left" as string]: phone.from === "right" ? "auto" : `${phone.x}px`,
+                    ["--phone-right" as string]: phone.from === "right" ? `${640 - phone.x}px` : "auto",
+                    ["--phone-top" as string]: `${phone.y}px`,
+                    ["--phone-shift" as string]: phone.from === "center" ? "-50% 0" : "none",
+                  }),
                   ["--r" as string]: `${p.r}deg`,
                   transform: `rotate(${p.r}deg)`,
                   animation: `sticker-pop 520ms cubic-bezier(0.3, 1.5, 0.5, 1) ${FIRST_DELAY_MS + i * STAGGER_MS}ms both`,
@@ -463,11 +493,6 @@ export function CollageStage({ showWindow = true, sticker = false, fog = false, 
                             );
                           })}
                         </div>
-                      )}
-                      {s.tip.slug && (
-                        <Link href={`/projects/${s.tip.slug}`} className="mt-2.5 inline-block text-[0.8rem] font-semibold text-[#2f6fed] underline-offset-4 hover:underline">
-                          Read the case study →
-                        </Link>
                       )}
                     </div>
                   </div>

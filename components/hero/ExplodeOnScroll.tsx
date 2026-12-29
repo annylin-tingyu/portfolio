@@ -63,7 +63,7 @@ export function ExplodeOnScroll({ children, w, h }: { children: ReactNode; w: nu
       const target = e.target as Element | null;
       const sticker = target?.closest?.(".sticker.has-tip") as HTMLElement | null;
       if (sticker && el.contains(sticker)) {
-        if (target?.closest?.(".tip")) return; // taps inside an open card (the case study link) behave normally
+        if (target?.closest?.(".tip")) return; // taps inside an open card do not close it
         const wasOpen = sticker.hasAttribute("data-open");
         closeAll();
         if (!wasOpen) sticker.setAttribute("data-open", "1");

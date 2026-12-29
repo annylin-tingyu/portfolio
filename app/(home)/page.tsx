@@ -9,6 +9,7 @@ import { HighFog } from "@/components/hero/HighFog";
 import { CollageScale } from "@/components/hero/CollageScale";
 import { CollageStage } from "@/components/hero/CollageStage";
 import { ExplodeOnScroll } from "@/components/hero/ExplodeOnScroll";
+import { ExperienceSection } from "@/components/ExperienceSection";
 
 // Home page. Hero version 4: Anny in a paper-collage sticker style on a blue sky, with the Golden Gate Bridge, fog and a grass hill.
 // Earlier hero versions are kept in app/_archive (see its README).
@@ -62,13 +63,13 @@ export default function CityPage() {
 
         <div className="relative z-10 flex w-full flex-1 flex-col items-center">
           <h1
-            className="min-h-[2.4em] max-w-4xl text-[2.4rem] text-[#1d2a44] font-semibold leading-[1.2] tracking-[-1px] text-balance sm:text-[3rem] md:text-[3.4rem]"
+            className="min-h-[2.4em] max-w-4xl text-[2.4rem] text-[#111] font-semibold leading-[1.2] tracking-[-1px] text-balance sm:text-[3rem] md:text-[3.4rem]"
             style={{ fontFamily: "var(--font-sora), ui-sans-serif, system-ui, sans-serif" }}
           >
             <TypewriterHeadline nameClassName="text-[#569AEB]" />
           </h1>
 
-          <p className="mx-auto mt-4 max-w-[46ch] text-base font-medium leading-relaxed text-[#1d2a44]/90 sm:text-lg">
+          <p className="mx-auto mt-4 max-w-[46ch] text-base font-medium leading-relaxed text-[#111]/90 sm:text-lg">
             I&apos;m a systems thinker who designs for two sides at once, giving the business the
             reliability it runs on and the customer the simplicity they expect.
           </p>
@@ -83,10 +84,11 @@ export default function CityPage() {
         </div>
       </section>
       </div>
-      {/* Work follows the hero in normal flow; its top 18px sits under the torn edge. */}
-      <section id="work" className="relative -mt-[18px] bg-snow px-6 pb-24 pt-[calc(6rem+18px)] sm:px-10 sm:pb-32 sm:pt-[calc(8rem+18px)]">
+      <ExperienceSection />
+      {/* Work follows Experience in normal flow. */}
+      <section id="work" className="relative bg-snow px-6 pb-24 pt-24 sm:px-10 sm:pb-32 sm:pt-32">
         <div className="mx-auto max-w-6xl">
-          <h2 className="mb-16 text-center text-5xl font-bold sm:text-6xl" style={{ fontFamily: "var(--font-sora), ui-sans-serif, system-ui, sans-serif" }}>
+          <h2 className="mb-10 text-center text-[2rem] font-bold sm:text-[2.5rem]" style={{ fontFamily: "var(--font-sora), ui-sans-serif, system-ui, sans-serif" }}>
             Work
           </h2>
 
