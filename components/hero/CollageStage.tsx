@@ -18,7 +18,9 @@ function Spark() {
 }
 
 // Pill positions in the 640 x 480 stage. `up` opens the hover card above the pill, `al`/`ar` aligns it to the pill's left/right edge.
-const PILL: Record<string, { x: number; y: number; r: number; up?: boolean; align: "l" | "r" }> = {
+// On small laptops the labels keep a 13px minimum, so they grow relative to the stage. `gx`/`gy` move one apart from its
+// neighbours in step with that growth (the full shift per 100% growth); on large screens they have no effect.
+const PILL: Record<string, { x: number; y: number; r: number; up?: boolean; align: "l" | "r"; gx?: number; gy?: number }> = {
   "Restaurant tech": { x: 104, y: 10, r: -4, align: "l" },
   Rewards: { x: 270, y: 2, r: 3, align: "l" },
   "B2B SaaS": { x: 380, y: 10, r: -3, align: "r" },
@@ -32,13 +34,13 @@ const PILL: Record<string, { x: number; y: number; r: number; up?: boolean; alig
 // Scene layout: pills keep clear of the bridge towers (towers sit near x 40-90 and x 555-605, y 100-375).
 const PILL_SCENE: typeof PILL = {
   ...PILL,
-  "3+ years": { x: 34, y: 46, r: 4, align: "l" },
-  "Restaurant tech": { x: 158, y: 8, r: -4, align: "l" },
-  Rewards: { x: 376, y: -4, r: 3, align: "l" },
-  "B2B SaaS": { x: 508, y: 24, r: -3, align: "r" },
-  CRM: { x: 548, y: 392, r: -5, up: true, align: "r" },
-  "Startup experience": { x: 406, y: 108, r: 4, align: "r" },
-  Scheduling: { x: -10, y: 392, r: -4, up: true, align: "l" },
+  "3+ years": { x: 34, y: 46, r: 4, align: "l", gx: -138 },
+  "Restaurant tech": { x: 158, y: 8, r: -4, align: "l", gx: -40 },
+  Rewards: { x: 376, y: -4, r: 3, align: "l", gx: 42 },
+  "B2B SaaS": { x: 508, y: 24, r: -3, align: "r", gx: 126 },
+  CRM: { x: 440, y: 108, r: 4, align: "r" },
+  "Startup experience": { x: 548, y: 384, r: -5, up: true, align: "r", gy: -55 },
+  Scheduling: { x: -10, y: 392, r: -4, up: true, align: "l", gy: -18 },
   Payments: { x: 50, y: 446, r: -4, up: true, align: "l" },
 };
 
@@ -51,12 +53,15 @@ const PILL_PHONE: Record<string, { x: number; y: number; from?: "right" | "cente
   Rewards: { x: 320, y: -6, from: "center" },
   "B2B SaaS": { x: 644, y: 18, from: "right" },
   "3+ years": { x: -30, y: 136 },
-  "Startup experience": { x: 670, y: 136, from: "right" },
+  CRM: { x: 670, y: 136, from: "right" },
   Scheduling: { x: -30, y: 270 },
-  CRM: { x: 670, y: 270, from: "right" },
+  "Startup experience": { x: 670, y: 270, from: "right" },
   Payments: { x: -12, y: 396 },
   "Agentic design": { x: 652, y: 396, from: "right" },
 };
+
+// How much larger than its 15px design size a label is drawn: 0 until the stage is scaled below 13/15.
+const GROWTH = "max(0, 13 / 15 / var(--s, 1) - 1)";
 
 // Whole figure (body + head) scale, anchored at her feet so she stays seated on the hill.
 const FIGURE_SCALE = 0.92;
@@ -168,6 +173,7 @@ export function CollageStage({ showWindow = true, sticker = false, fog = false, 
         .pinned { left: var(--x); top: var(--y); }
         @media (max-width: 639px) {
           .pinned { left: var(--phone-left, var(--x)); right: var(--phone-right, auto); top: var(--phone-top, var(--y)); translate: var(--phone-shift, none); }
+          .pill { --floor: 11.5px; }
         }
         .tip {
           --k: max(1, calc(0.85 / var(--s, 1)));
@@ -417,8 +423,8 @@ export function CollageStage({ showWindow = true, sticker = false, fog = false, 
                 className={`sticker pinned absolute w-max${s.tip ? " has-tip" : ""}`}
                 style={{
                   // Positions go through variables so the phone ones can take over in CSS (.pinned).
-                  ["--x" as string]: `${p.x}px`,
-                  ["--y" as string]: `${p.y}px`,
+                  ["--x" as string]: `calc(${p.x}px + ${p.gx ?? 0}px * ${GROWTH})`,
+                  ["--y" as string]: `calc(${p.y}px + ${p.gy ?? 0}px * ${GROWTH})`,
                   ...(phone && {
                     ["--phone-left" as string]: phone.from === "right" ? "auto" : `${phone.x}px`,
                     ["--phone-right" as string]: phone.from === "right" ? `${640 - phone.x}px` : "auto",
@@ -434,8 +440,9 @@ export function CollageStage({ showWindow = true, sticker = false, fog = false, 
                 <span
                   className="pill jit relative block whitespace-nowrap rounded-full px-[0.93em] py-[0.47em] font-extrabold leading-none tracking-tight text-[#111]"
                   style={{
-                    // Design size is 15px, but never let the label render below ~11.5px on screen (small laptops scale the stage down).
-                    fontSize: "max(15px, calc(11.5px / var(--s, 1)))",
+                    // Design size is 15px, but never let the label render below ~13px on screen (small laptops scale the stage down).
+                    // Phones keep 11.5px (--floor is set in the style block above), which is what fits around her there.
+                    fontSize: "max(15px, calc(var(--floor, 13px) / var(--s, 1)))",
                     background: "#fff",
                     border: "2.5px solid #111",
                     boxShadow: "2px 3px 0 #111",
